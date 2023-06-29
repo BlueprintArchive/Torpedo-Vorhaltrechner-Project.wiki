@@ -1,48 +1,24 @@
-Description of the component for calculating the parallax correction:
+The component used to solve the torpedo triangle mathematically represents an ideal scenario where the torpedo aiming device is located at the same position as the torpedo tube, and the torpedo travels in a straight line after leaving the tube.
 
-The component for solving the torpedo triangle mathematically models the ideal situation, when the torpedo aiming device is located at the same place as the torpedo tube, and the torpedo after leaving the tube runs a straight course.
+However, in the case of U-Boats, this ideal situation does not hold true. The aiming device is situated at a distance from the torpedo tubes (approximately 28 meters in the case of type VII U-Boats). As a result, the target bearing observed at the torpedo tube differs from the bearing observed at the aiming device. Similarly, the angle on the bow observed from the torpedo tube is different from the one observed at the aiming device.
 
-In the case of the U-Boat this is not true – the aiming device is located some distance from the torpedo tubes (on type VII U-Boats this distance is ~28 meters). That means, that the target bearing taken at the torpedo tube is different from the bearing taken at the aiming device. Likewise the angle on the bow – observed from the torpedo tube is different than the one observed at the aiming device.
+Additionally, when the torpedo changes direction after leaving the tube, it follows a path parallel to the line connecting the torpedo tube with the impact angle. The actual track of the torpedo is displaced, and the displacement depends on the turn angle (gyro angle ρ).
 
-The difference in the target bearings and angles on the bow observed at the torpedo tubes and at aiming device
+To account for these two effects, a correction called the parallax correction δ (also known as Winkelparalaxverbesserung in German) needs to be considered when solving the torpedo triangle. The torpedo triangle with the parallax correction is based on the concept of the equivalent point of fire (ideeller Torpedoeintrittsort in German).
 
-Drawing 7. The difference in the target bearings and angles on the bow observed at the torpedo tubes and at the aiming device
+The equivalent point of fire is located on the extension of the torpedo track, at a distance equal to the sum of the initial straight run of the torpedo and the length of the arc from the point where the turn ends (point A). In other words, the length of section E1A is equal to the length of section EA. The equivalent point of fire's location, denoted as E1, depends on the gyro angle ρ.
 
-Moreover, when the torpedo turns after leaving the tube, it runs on a track that is parallel to the line which connects the torpedo tube with the impact angle. This actual track is displaced by the value which depends on the turn angle (gyro angle ρ).
+In general, the parallax correction δ depends on three variables: the target bearing ω, the distance to the target E at the moment of torpedo launch, and the gyro angle ρ. It can be expressed as δ = f(ρ, ω, E).
 
-The displacement of the torpedo track resulting from the torpedo turn
+To solve the torpedo triangle based on the equivalent point of fire, the angle on the bow γ1 (observed from the equivalent point of fire) is utilized. This angle is obtained by modifying the angle on the bow γ1 (observed from the aiming device) with the parallax correction δ: γ = γ1 + δ. In simpler terms, γ1 represents the angle observed from the equivalent point of fire, and the difference between the angles observed from the equivalent point of fire and the aiming device is the parallax correction.
 
-Drawing 8. The displacement of the torpedo track resulting from the torpedo turn
+The parallax correction δ is indirectly incorporated into the component used to solve the torpedo triangle.
 
-These two effects require taking into account some correction while solving the torpedo triangle. This correction is called the parallax correction δ (Germ. Winkelparalaxverbesserung). The torpedo triangle with the parallax correction is based on the so called equivalent point of fire (Germ. ideeller Torpedoeintrittsort).
+The angle on the bow γ1 (observed at the aiming device) is visible on the dial and is strictly dependent on the angles α and β. The angle β is determined by α and other factors. As mentioned earlier, the angle on the bow is calculated by summing the deflection angle β (which depends on α) and the torpedo impact angle α. The parallax correction δ is then introduced to this sum, thereby modifying the overall angle on the bow γ1 observed from the aiming device. To obtain the actual angle on the bow, the operator adjusts the torpedo impact angle by small increments, consequently slightly altering the deflection angle β. By adding the deflection angle to the parallax correction δ and impact angle α, the angle on the bow γ1 (observed from the aiming device) is calculated, taking the parallax correction into account.
 
-The torpedo triangle based on the equivalent point of fire
+The component used to solve the torpedo triangle incorporates the parallax correction to provide accurate results.
 
-Drawing 9. The torpedo triangle based on the equivalent point of fire
-
-The equivalent point of fire was located at the prolongation of the torpedo track, at a distance equal to the sum of the initial straight torpedo run and the length of the arc, from the point A where the turn ended. In other words, the length of the section E1A is equal to the length of the section EA. The concept of the equivalent point of fire results from the fact that the distance between this point and the point where the turn ended is the same as the distance between the torpedo tube and the point where the turn ended. That means, that both segments can be traveled by the torpedo in the same time. The location of the equivalent point of fire E1 depends on the gyro angle ρ.
-
-In the general case, the parallax correction δ depends on three variables: target bearing ω, distance to the target E at the moment of torpedo launch and the gyro angle ρ:
-
-δ = f(ρ, ω, E)
-
-To solve the torpedo triangle based on the equivalent point of fire the angle on the bow γ1 (as observed from the equivalent point of fire), is used which is the angle on the bow γ1 (as observed from the aiming device) modified with the parallax correction δ:
-
-γ = γ1 + δ
-
-In other words, the angle on the bow γ1 is the angle observed from the equivalent point of fire, and the difference between the angles observed from the equivalent point of fire and the aiming device is the parallax correction.
-
-The parallax correction δ is entered into the component for solving the torpedo triangle indirectly.
-
-The angle on the bow γ1 (as observed at the aiming device) is visible on the dial and is strictly dependent on the angles α and β (where the angle β is in turn dependent along with the others on the angle α). As mentioned before, the angle on the bow is calculated as the sum of the deflection angle β (which depends on the angle α) and torpedo impact angle α. To this sum the additional component parallax correction δ is introduced – so the sum of the angles (that is angle on the bow γ1 as observed from the aiming device) is changed by the value δ. To adjust the value of the angle on the bow to the real value, the operator turns the knob of the torpedo impact angle by small amounts, changing slightly the deflection angle β. The deflection angle was added to the parallax correction δ and impact angle α, resulting in the angle on the bow γ1 (as observed from the aiming device) – but calculated with the parallax correction taken into account (this correction was taken into account by changing the impact angle). 
-
-The component for solving the torpedo triangle with parallax correction taken into account
-
-Drawing 10. The component for solving the torpedo triangle with parallax correction taken into account [1]
-
-Of course, the parallax correction depends (as mentioned before) on (among others) the gyro angle ρ, which in turn depends on the deflection angle β. In connection with the fact that to calculate the deflection angle parallax correction is needed, it is obvious that the solution of this problem requires solving a system of two (implicit) equations. This complex mathematical problem resulted in the firing of gyro-angled torpedoes becoming common after developing the suitable calculating devices (by the German, Japanese, and American navies). On the other hand, in the navies which did not acquire such devices (among others the British, Polish and Russian Navies) – despite having the technical possibility of launching gyro-angle torpedoes – the straight-runners were used (without gyro angle).
-
-Calculating the parallax correction δ was done based on the location of the equivalent point of fire. The Cartesian coordinates of this point (relative to the aiming device) depend on the gyro angle ρ and can be easily determined analytically. There is only the need to know the length of the torpedo initial straight run, torpedo turn radius (for German torpedoes G7a and G7e these values were 9.5 m and 95 m respectively) and the distance between the torpedo tube and the aiming device (in the case of type VIIC U-Boats this was ~27 m). These coordinates can be expressed by the following formulas (for gyro angle in the range 0-90°):
+Calculating the parallax correction δ involves determining the location of the equivalent point of fire. The Cartesian coordinates of this point (relative to the aiming device) can be easily analytically determined based on the gyro angle ρ. The required information includes the length of the initial straight run of the torpedo, the torpedo's turn radius (9.5 meters for German torpedoes G7a and G7e), and the distance between the torpedo tube and the aiming device (approximately 27 meters for type VIIC U-Boats). These coordinates can be expressed using the following formulas for gyro angles ranging from 0 to 90 degrees.
 
 x0 = 27 + 9,5 + 95 * sin ρ – (ρ * 95 + 9,5) * cos ρ
 
